@@ -18,6 +18,10 @@
         font-size: 24px;
         margin: 20px auto;
         display: block;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     .recording {
         animation: pulse 1.5s infinite;
@@ -34,16 +38,56 @@
         width: 100%;
         min-height: 120px;
         padding: 10px;
-        border: 1px solid #ced4da;
+        border: 1px solid var(--input-border);
         border-radius: 4px;
         font-size: 16px;
         resize: vertical;
+        background-color: var(--input-bg);
+        color: var(--text-color);
     }
+    
+    /* Compact TTS Toggle */
     .tts-toggle {
         margin-bottom: 20px;
-        padding: 15px;
-        background-color: #f8f9fa;
-        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .tts-toggle svg {
+        width: 20px;
+        height: 20px;
+        fill: var(--text-color);
+        flex-shrink: 0;
+    }
+    
+    .tts-toggle .form-check {
+        margin-bottom: 0;
+    }
+    
+    /* Microphone Icon */
+    .mic-icon {
+        width: 32px;
+        height: 32px;
+        fill: white;
+    }
+    
+    /* Speaker Icon for Replay */
+    .speaker-icon {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+    
+    /* Dark mode text visibility fixes */
+    [data-theme="dark"] #recording-status {
+        color: var(--text-color) !important;
+    }
+    
+    [data-theme="dark"] .text-muted {
+        color: var(--text-muted) !important;
     }
 </style>
 {% endblock %}
@@ -60,11 +104,13 @@
         <div class="card-body">
             <!-- Text-to-Speech Toggle -->
             <div class="tts-toggle">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" id="tts-enabled" checked>
                     <label class="form-check-label" for="tts-enabled">
-                        <strong>🔊 Read questions aloud</strong>
-                        <small class="text-muted d-block">Enable text-to-speech for interview questions</small>
+                        <strong>Read questions aloud</strong>
                     </label>
                 </div>
             </div>
@@ -81,12 +127,25 @@
                 </div>
             </div>
 
+            <!-- Replay Question Button -->
+            <div class="text-center mb-3" id="replay-container" style="display: none;">
+                <button id="replay-question-btn" class="btn btn-outline-primary btn-sm">
+                    <svg class="speaker-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                    </svg>
+                    Replay Question
+                </button>
+            </div>
+
             <div id="controls-container" class="text-center" style="display: none;">
-                <button id="record-btn" class="btn btn-danger btn-record" title="Click to record answer">
-                    🎤
+                <button id="record-btn" class="btn btn-danger btn-record" title="Tap to record">
+                    <svg class="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
                 </button>
                 <p class="text-muted">
-                    <span id="recording-status">Click the microphone to record your answer</span>
+                    <span id="recording-status">Tap the microphone to start recording</span>
                     <span id="timer" style="display: none;"> (00:00)</span>
                 </p>
                 <div id="transcript-container" style="display: none;" class="mt-3">
@@ -136,6 +195,8 @@ let mediaRecorder = null;
 let audioChunks = [];
 let recordingStartTime = null;
 let timerInterval = null;
+let isRecording = false;
+let accumulatedTranscript = ''; // Store accumulated transcript across multiple recordings
 
 // Text-to-Speech functionality
 function speakQuestion(text) {
@@ -162,6 +223,13 @@ function speakQuestion(text) {
     window.speechSynthesis.speak(utterance);
 }
 
+// Replay current question
+function replayCurrentQuestion() {
+    if (currentQuestion && currentQuestion.question && currentQuestion.question.text) {
+        speakQuestion(currentQuestion.question.text);
+    }
+}
+
 async function loadNextQuestion() {
     try {
         const resp = await fetch(`/api/interview/${INTERVIEW_ID}/next`);
@@ -173,6 +241,8 @@ async function loadNextQuestion() {
         }
         
         currentQuestion = data;
+        accumulatedTranscript = ''; // Reset accumulated transcript for new question
+        
         document.getElementById('progress-text').textContent = 
             `Question ${data.position} of ${data.total}`;
         
@@ -192,9 +262,15 @@ async function loadNextQuestion() {
         // Read the question aloud if TTS is enabled
         speakQuestion(data.question.text);
         
+        // Show replay button
+        document.getElementById('replay-container').style.display = 'block';
+        
         document.getElementById('controls-container').style.display = 'block';
         document.getElementById('transcript-container').style.display = 'none';
         document.getElementById('evaluation-container').style.display = 'none';
+        
+        // Reset recording UI
+        resetRecordButton();
         
     } catch (error) {
         alert('Failed to load question: ' + error.message);
@@ -202,10 +278,16 @@ async function loadNextQuestion() {
 }
 
 async function startRecording() {
+    if (isRecording) {
+        console.warn('Recording already in progress');
+        return;
+    }
+    
     try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         mediaRecorder = new MediaRecorder(stream);
         audioChunks = [];
+        isRecording = true;
         
         mediaRecorder.ondataavailable = (event) => {
             audioChunks.push(event.data);
@@ -215,6 +297,7 @@ async function startRecording() {
             const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
             await transcribeAudio(audioBlob);
             stream.getTracks().forEach(track => track.stop());
+            isRecording = false;
         };
         
         mediaRecorder.start();
@@ -223,12 +306,13 @@ async function startRecording() {
         document.getElementById('record-btn').classList.add('recording');
         document.getElementById('record-btn').classList.remove('btn-danger');
         document.getElementById('record-btn').classList.add('btn-warning');
-        document.getElementById('recording-status').textContent = 'Recording... Click again to stop';
+        document.getElementById('recording-status').textContent = 'Recording… Tap to stop';
         document.getElementById('timer').style.display = 'inline';
         
         timerInterval = setInterval(updateTimer, 1000);
         
     } catch (error) {
+        isRecording = false;
         alert('Failed to access microphone: ' + error.message);
     }
 }
@@ -238,7 +322,9 @@ function stopRecording() {
         mediaRecorder.stop();
         clearInterval(timerInterval);
         document.getElementById('record-btn').classList.remove('recording');
-        document.getElementById('recording-status').textContent = 'Transcribing...';
+        document.getElementById('record-btn').classList.remove('btn-warning');
+        document.getElementById('record-btn').classList.add('btn-danger');
+        document.getElementById('recording-status').textContent = 'Recording stopped. Tap to record more';
         document.getElementById('timer').style.display = 'none';
     }
 }
@@ -266,30 +352,41 @@ async function transcribeAudio(audioBlob) {
         
         if (data.error) {
             alert('Transcription failed: ' + data.error);
-            resetRecordButton();
+            document.getElementById('recording-status').textContent = 'Tap the microphone to start recording';
             return;
         }
         
-        // Set transcript in the editable textarea
-        document.getElementById('transcript-editor').value = data.text;
+        // Append new transcript to accumulated transcript
+        if (data.text && data.text.trim()) {
+            if (accumulatedTranscript) {
+                // Add space between segments if there's existing content
+                accumulatedTranscript += ' ' + data.text.trim();
+            } else {
+                accumulatedTranscript = data.text.trim();
+            }
+        }
+        
+        // Update the transcript editor with accumulated text
+        document.getElementById('transcript-editor').value = accumulatedTranscript;
         document.getElementById('transcript-container').style.display = 'block';
-        document.getElementById('record-btn').style.display = 'none';
-        document.getElementById('recording-status').textContent = 'Transcription complete - Review and edit your answer';
+        document.getElementById('recording-status').textContent = 'Recording stopped. Tap to record more';
         
     } catch (error) {
         alert('Failed to transcribe audio: ' + error.message);
-        resetRecordButton();
+        document.getElementById('recording-status').textContent = 'Tap the microphone to start recording';
     }
 }
 
 function resetRecordButton() {
     document.getElementById('record-btn').classList.remove('recording', 'btn-warning');
     document.getElementById('record-btn').classList.add('btn-danger');
-    document.getElementById('recording-status').textContent = 'Click the microphone to record your answer';
+    document.getElementById('recording-status').textContent = 'Tap the microphone to start recording';
+    document.getElementById('timer').style.display = 'none';
+    isRecording = false;
 }
 
 async function submitAnswer() {
-    // Get the edited transcript from the textarea
+    // Get the edited transcript from the textarea (this includes all accumulated recordings)
     const transcript = document.getElementById('transcript-editor').value.trim();
     
     if (!transcript) {
@@ -332,6 +429,7 @@ function showEvaluation(eval) {
     
     document.getElementById('evaluation-container').style.display = 'block';
     document.getElementById('transcript-container').style.display = 'none';
+    document.getElementById('replay-container').style.display = 'none';
     
     // Update button text based on whether this is the last question
     const nextBtn = document.getElementById('next-btn');
@@ -348,7 +446,7 @@ function showEvaluation(eval) {
 
 // Event Listeners
 document.getElementById('record-btn').addEventListener('click', () => {
-    if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+    if (!isRecording) {
         startRecording();
     } else {
         stopRecording();
@@ -383,6 +481,9 @@ document.getElementById('next-btn').addEventListener('click', () => {
         loadNextQuestion();
     }
 });
+
+// Replay question button event listener
+document.getElementById('replay-question-btn').addEventListener('click', replayCurrentQuestion);
 
 // TTS toggle listener - stop speech if disabled
 document.getElementById('tts-enabled').addEventListener('change', (e) => {

@@ -2,29 +2,90 @@
 
 {% block title %}Register - InterviewIQ AI{% endblock %}
 
+{% block extra_head %}
+<link href="{{ url_for('static', filename='css/auth.css') }}" rel="stylesheet">
+<style>
+    /* Override base.html content spacing for auth pages */
+    .content {
+        padding: 0 !important;
+    }
+    .content .container {
+        padding: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-5">
-                <h2 class="text-center mb-4">Create Account</h2>
+<div class="auth-page">
+    <div class="auth-container">
+        <!-- Left Side: Visual Section with Waveform -->
+        <div class="auth-visual">
+            <div class="auth-visual-content">
+                <h1>InterviewIQ AI</h1>
+                <p>Join thousands of candidates improving their interview skills with AI-powered practice</p>
+                
+                <!-- Animated Waveform Visualization -->
+                <div class="waveform-container">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+                
+                <!-- Features -->
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">🎯</div>
+                        <div class="auth-feature-text">Role-specific interview questions</div>
+                    </div>
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">💡</div>
+                        <div class="auth-feature-text">Instant AI feedback & suggestions</div>
+                    </div>
+                    <div class="auth-feature">
+                        <div class="auth-feature-icon">📈</div>
+                        <div class="auth-feature-text">Track your progress over time</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side: Register Form -->
+        <div class="auth-form-section">
+            <div class="auth-form-card">
+                <h2>Create Account</h2>
+                <p class="subtitle">Start your interview preparation journey today</p>
+                
                 <form method="POST" action="{{ url_for('auth.register') }}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                     
                     <div class="mb-3">
                         <label for="name" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="name" name="name" required autofocus minlength="2" maxlength="80">
+                        <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required autofocus minlength="2" maxlength="80">
                     </div>
                     
                     <div class="mb-3">
                         <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" name="email" required maxlength="120">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required maxlength="120">
                     </div>
                     
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" name="password" required minlength="8">
-                        <small class="form-text text-muted">At least 8 characters</small>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Create a strong password" required minlength="8">
+                        <small class="form-text">At least 8 characters</small>
                     </div>
                     
                     <div class="mb-3">
@@ -36,11 +97,11 @@
                         </select>
                     </div>
                     
-                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                    <button type="submit" class="btn btn-primary w-100">Create Account</button>
                 </form>
                 
-                <div class="text-center mt-3">
-                    <p class="text-muted">Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+                <div class="auth-footer-text">
+                    Already have an account? <a href="{{ url_for('auth.login') }}">Sign in here</a>
                 </div>
             </div>
         </div>

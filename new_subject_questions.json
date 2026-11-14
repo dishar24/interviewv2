@@ -1,0 +1,1340 @@
+[
+  {
+    "subject": "Unix",
+    "topic": "Unix architecture",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What are the main components of a Unix operating system?",
+    "expected_concepts": [
+      "kernel|core of operating system",
+      "shell|command interpreter",
+      "utilities|commands and tools",
+      "file system|hierarchical files"
+    ],
+    "reference_answer": "Unix is commonly described through the kernel, shell, file system and utilities. The kernel manages hardware and processes, the shell interprets commands, the file system organizes data, and utilities provide common operations.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Unix architecture",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Explain the role of the kernel and shell in Unix.",
+    "expected_concepts": [
+      "kernel manages resources|process memory devices",
+      "shell interface|command interpreter",
+      "system calls|shell requests kernel services"
+    ],
+    "reference_answer": "The kernel manages processes, memory, devices and system resources. The shell provides a user interface, interprets commands and requests operating-system services through system calls.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Unix architecture",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How does a Unix system move from boot to a user login session?",
+    "expected_concepts": [
+      "bootloader|loads kernel",
+      "kernel initialization|hardware and devices",
+      "init or service manager|starts services",
+      "login service|authentication and shell"
+    ],
+    "reference_answer": "Firmware starts a bootloader, which loads the kernel. The kernel initializes hardware and starts the init or service manager, which launches system services and login facilities. After authentication, a user shell or session starts.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "File system",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the Unix file system hierarchy?",
+    "expected_concepts": [
+      "root directory /|top of hierarchy",
+      "directories|organize files",
+      "standard paths|bin etc home var usr"
+    ],
+    "reference_answer": "Unix uses a single tree rooted at /. Directories such as /etc, /home, /usr, /var and /bin organize configuration, user data, applications and variable data.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "File system",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Differentiate absolute and relative paths in Unix.",
+    "expected_concepts": [
+      "absolute starts /|root based",
+      "relative current directory|working directory",
+      "examples|/home/user and docs/file"
+    ],
+    "reference_answer": "An absolute path begins at the root directory, such as /home/ana/file.txt. A relative path is interpreted from the current working directory, such as docs/file.txt.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "File system",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How do hard links and symbolic links differ?",
+    "expected_concepts": [
+      "hard link inode|same file data inode",
+      "symbolic link pathname|stores target path",
+      "cross filesystem|symlink can cross filesystems",
+      "deletion behavior|hard link survives original name"
+    ],
+    "reference_answer": "A hard link is another directory entry for the same inode and data. A symbolic link is a separate file containing a target path; it can cross file systems and can become dangling if its target is removed.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "File permissions",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What do read, write and execute permissions mean in Unix?",
+    "expected_concepts": [
+      "read view contents|list directory",
+      "write modify contents|create delete directory entries",
+      "execute run file|traverse directory",
+      "owner group others|permission classes"
+    ],
+    "reference_answer": "Read permits viewing file contents or listing a directory. Write permits modifying a file or changing directory entries. Execute permits running a program or traversing a directory. Permissions are assigned to owner, group and others.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "File permissions",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Explain the meaning of chmod 754.",
+    "expected_concepts": [
+      "7 owner rwx|4+2+1",
+      "5 group r-x|4+1",
+      "4 others r--|read only",
+      "chmod changes permissions"
+    ],
+    "reference_answer": "chmod 754 sets owner permissions to read, write and execute; group permissions to read and execute; and others to read only. The digits are sums of read=4, write=2 and execute=1.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "File permissions",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "What are setuid, setgid and the sticky bit?",
+    "expected_concepts": [
+      "setuid|execute with file owner identity",
+      "setgid|group identity or directory inheritance",
+      "sticky bit|directory deletion restriction",
+      "security implications"
+    ],
+    "reference_answer": "Setuid runs an executable with the file owner's effective identity. Setgid uses the file's group identity and on directories commonly makes new entries inherit the directory group. The sticky bit on shared directories restricts deletion to the file owner, directory owner or root.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Process management",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "Which Unix command displays running processes?",
+    "expected_concepts": [
+      "ps|process status",
+      "top|live process monitor",
+      "pid|process identifier"
+    ],
+    "reference_answer": "The ps command displays process information, while top provides a continuously updated view. Each process has a process identifier, or PID.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Process management",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Explain the difference between foreground and background processes.",
+    "expected_concepts": [
+      "foreground|attached terminal",
+      "background|runs without occupying terminal",
+      "ampersand &|starts background job",
+      "jobs fg bg|job control"
+    ],
+    "reference_answer": "A foreground process occupies the terminal until it finishes or is suspended. A background job runs without holding the terminal prompt, often started with &, and can be managed using jobs, fg and bg.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Process management",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Explain process creation using fork and exec.",
+    "expected_concepts": [
+      "fork|duplicates process",
+      "child process|new PID",
+      "exec|replaces process image",
+      "wait|parent collects status"
+    ],
+    "reference_answer": "fork creates a child process with a new PID. The child can call exec to replace its process image with another program. The parent may use wait or waitpid to collect the child's termination status.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Signals",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a signal in Unix?",
+    "expected_concepts": [
+      "asynchronous notification|event",
+      "process communication|kernel or process sends",
+      "SIGINT SIGTERM|examples"
+    ],
+    "reference_answer": "A signal is an asynchronous notification delivered to a process to indicate an event. Examples include SIGINT from Ctrl+C and SIGTERM requesting termination.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Signals",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Differentiate SIGKILL and SIGTERM.",
+    "expected_concepts": [
+      "SIGTERM 15|graceful request",
+      "SIGKILL 9|immediate termination",
+      "cannot catch or ignore SIGKILL|kernel enforced",
+      "cleanup opportunity"
+    ],
+    "reference_answer": "SIGTERM requests that a process terminate and allows it to catch the signal and clean up. SIGKILL is enforced by the kernel and cannot be caught, blocked or ignored.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Signals",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How can a process handle signals safely?",
+    "expected_concepts": [
+      "signal handler|registered response",
+      "async-signal-safe functions|restricted operations",
+      "sigaction|configure handler",
+      "block signals|critical sections"
+    ],
+    "reference_answer": "A process can register handlers with sigaction. Handlers should perform only async-signal-safe operations, often setting a flag for normal code to process later. Signals can be blocked around critical sections.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Shell and commands",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a shell script?",
+    "expected_concepts": [
+      "text file commands|sequence of commands",
+      "interpreter|bash sh",
+      "automation|repeat tasks",
+      "shebang"
+    ],
+    "reference_answer": "A shell script is a text file containing commands interpreted by a shell such as sh or Bash. It automates repetitive tasks and commonly begins with a shebang such as #!/bin/sh.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Shell and commands",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is the purpose of pipes and redirection?",
+    "expected_concepts": [
+      "pipe | stdout to stdin",
+      ">, >>|output redirection append",
+      "<|input redirection",
+      "stderr 2>|error stream"
+    ],
+    "reference_answer": "A pipe sends one command's standard output to another command's standard input. Redirection sends input or output to files; > overwrites, >> appends, < reads input, and 2> redirects standard error.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Shell and commands",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Explain exit status, quoting and command substitution in shell scripting.",
+    "expected_concepts": [
+      "exit status $?|zero success",
+      "quotes|preserve spaces and expansion rules",
+      "command substitution $()|capture output",
+      "set -e caveats|error handling"
+    ],
+    "reference_answer": "A command's exit status is available in $?, with zero conventionally indicating success. Single quotes prevent expansion, double quotes allow selected expansions, and $(command) substitutes command output. Scripts should check failures deliberately rather than relying blindly on set -e.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Text processing",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What are grep, sed and awk used for?",
+    "expected_concepts": [
+      "grep search patterns|filter lines",
+      "sed stream editor|transform text",
+      "awk fields|pattern action"
+    ],
+    "reference_answer": "grep searches text for matching patterns, sed performs stream-oriented substitutions and edits, and awk processes structured text using fields, patterns and actions.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Text processing",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "How would you count lines and words in a text file?",
+    "expected_concepts": [
+      "wc -l|line count",
+      "wc -w|word count",
+      "wc -c|byte count",
+      "pipeline"
+    ],
+    "reference_answer": "The wc utility counts lines, words and bytes. For example, wc -l file.txt counts lines and wc -w file.txt counts words.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Text processing",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How can you safely process filenames containing spaces or special characters?",
+    "expected_concepts": [
+      "quote variables|\"$file\"",
+      "null delimiters|-print0 and -0",
+      "avoid word splitting|arrays",
+      "read -r"
+    ],
+    "reference_answer": "Quote variable expansions such as \"$file\" to preserve spaces. For batches of filenames, use null-delimited interfaces such as find -print0 with xargs -0, and read lines using read -r.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Users and groups",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "Which commands show the current user and group information?",
+    "expected_concepts": [
+      "whoami|effective username",
+      "id|UID GID groups",
+      "who|logged in users"
+    ],
+    "reference_answer": "whoami displays the effective username. id displays user ID, primary group ID and supplementary groups. who lists logged-in sessions.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Users and groups",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "How do you change file ownership and group in Unix?",
+    "expected_concepts": [
+      "chown|change owner",
+      "chgrp|change group",
+      "recursive -R|directory tree",
+      "privileges"
+    ],
+    "reference_answer": "chown changes file ownership and chgrp changes group ownership. Recursive changes can use -R, but should be applied carefully and generally require suitable privileges.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Users and groups",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Explain the security principle of least privilege in Unix.",
+    "expected_concepts": [
+      "minimum permissions|only required access",
+      "separate users|isolation",
+      "sudo controlled elevation|audit",
+      "groups and file modes"
+    ],
+    "reference_answer": "Least privilege means users and services receive only the permissions needed for their tasks. Separate accounts, restrictive file modes, controlled sudo access and group-based permissions reduce the impact of mistakes or compromise.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Networking and remote access",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "Which Unix commands can display network configuration?",
+    "expected_concepts": [
+      "ip addr|interfaces addresses",
+      "ip route|routing table",
+      "ss|sockets",
+      "ping|reachability"
+    ],
+    "reference_answer": "The ip command displays interfaces and routes, ss displays socket information, and ping tests reachability using ICMP where permitted.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Networking and remote access",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What are SSH and SCP used for?",
+    "expected_concepts": [
+      "SSH secure remote login|encrypted channel",
+      "SCP file copy|secure transfer",
+      "authentication keys|public key",
+      "host verification"
+    ],
+    "reference_answer": "SSH provides encrypted remote login and command execution. SCP transfers files over SSH. Public-key authentication avoids password transmission, and host-key verification helps detect impersonation.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "Networking and remote access",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How would you troubleshoot a Unix host that cannot reach a service?",
+    "expected_concepts": [
+      "check interface and route|ip addr ip route",
+      "DNS lookup|getent or dig",
+      "connectivity|ping traceroute",
+      "port test|ss nc curl",
+      "logs and firewall"
+    ],
+    "reference_answer": "Check interface state and routes with ip, resolve the hostname with getent or dig, test reachability where possible, and test the service port with tools such as nc or curl. Inspect service logs and firewall rules before changing configuration.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "System administration",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the purpose of cron?",
+    "expected_concepts": [
+      "schedule jobs|time based",
+      "crontab|user schedule",
+      "five fields|minute hour day month weekday",
+      "logs and environment"
+    ],
+    "reference_answer": "cron runs scheduled commands. A crontab entry typically has five time fields followed by a command. Jobs should use explicit paths and logging because their environment may differ from an interactive shell.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "System administration",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Where are system logs commonly stored on Unix-like systems?",
+    "expected_concepts": [
+      "/var/log|log directory",
+      "journalctl|systemd journal",
+      "syslog|central logging",
+      "permissions and rotation"
+    ],
+    "reference_answer": "Traditional system logs are commonly stored under /var/log. Systems using systemd may also expose logs through journalctl. Log rotation controls file size and retention.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Unix",
+    "topic": "System administration",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How would you investigate a server with high CPU and low disk space?",
+    "expected_concepts": [
+      "top or ps|identify CPU process",
+      "df -h|filesystem capacity",
+      "du -sh|directory usage",
+      "logs and safe cleanup|root cause"
+    ],
+    "reference_answer": "Use top or ps to identify CPU-intensive processes, df -h to locate full filesystems, and du to find large directories. Inspect logs and temporary data, determine the cause, and clean only known-safe files rather than deleting blindly.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network models",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a computer network and why is it used?",
+    "expected_concepts": [
+      "interconnected devices|communication",
+      "resource sharing|files printers services",
+      "protocols|rules",
+      "reliability and scalability"
+    ],
+    "reference_answer": "A computer network connects devices so they can exchange data and share resources. Protocols define communication rules, while network design supports reliability, scalability and access control.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network models",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Explain the purpose of the OSI model.",
+    "expected_concepts": [
+      "seven layers|physical to application",
+      "standard reference|interoperability",
+      "encapsulation|layer services",
+      "troubleshooting"
+    ],
+    "reference_answer": "The OSI model is a seven-layer reference model: Physical, Data Link, Network, Transport, Session, Presentation and Application. It separates networking responsibilities, supports interoperability and helps troubleshoot problems by layer.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network models",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Compare OSI and TCP/IP models.",
+    "expected_concepts": [
+      "OSI seven layers|reference model",
+      "TCP/IP practical protocol suite|four or five layers",
+      "mapping|application transport internet link",
+      "not exact one-to-one"
+    ],
+    "reference_answer": "OSI defines seven conceptual layers, while TCP/IP describes the protocol architecture used on the Internet, often with four or five layers. TCP/IP application combines OSI application, presentation and session functions; its link layer covers physical and data-link functions.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Physical and data link",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the difference between a hub, switch and router?",
+    "expected_concepts": [
+      "hub broadcasts|physical layer",
+      "switch MAC addresses|data link",
+      "router IP addresses|network layer",
+      "collision domains"
+    ],
+    "reference_answer": "A hub repeats incoming bits to all ports. A switch forwards frames based on MAC addresses within a LAN. A router forwards packets between IP networks using routing information.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Physical and data link",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is a MAC address?",
+    "expected_concepts": [
+      "link layer identifier|network interface",
+      "usually 48 bit Ethernet|hexadecimal",
+      "local delivery|frame addressing",
+      "not same as IP"
+    ],
+    "reference_answer": "A MAC address is a link-layer address associated with a network interface, commonly 48 bits in Ethernet. It is used for local network frame delivery and differs from an IP address used for network-layer routing.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Physical and data link",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Explain ARP and how it works.",
+    "expected_concepts": [
+      "IPv4 address to MAC|mapping",
+      "ARP request broadcast|local network",
+      "ARP reply|target MAC",
+      "cache"
+    ],
+    "reference_answer": "ARP resolves an IPv4 address to a link-layer MAC address on a local network. A host broadcasts an ARP request, the owner replies with its MAC address, and the mapping is cached temporarily.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "IP addressing",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the difference between IPv4 and IPv6?",
+    "expected_concepts": [
+      "IPv4 32 bit|dotted decimal",
+      "IPv6 128 bit|hexadecimal",
+      "address space|larger IPv6",
+      "header and configuration differences"
+    ],
+    "reference_answer": "IPv4 uses 32-bit addresses commonly written in dotted decimal. IPv6 uses 128-bit hexadecimal addresses, providing a vastly larger address space and changes to header design and configuration.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "IP addressing",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is a subnet mask?",
+    "expected_concepts": [
+      "network and host portions|prefix",
+      "CIDR notation|slash prefix",
+      "subnetting|divide network",
+      "address range"
+    ],
+    "reference_answer": "A subnet mask or CIDR prefix identifies which bits of an IP address represent the network and which represent the host. Subnetting divides address space into smaller networks.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "IP addressing",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Given 192.168.10.0/24, how many usable host addresses are available in a traditional IPv4 subnet?",
+    "expected_concepts": [
+      "/24 means 8 host bits|32 minus 24",
+      "256 total addresses|2 power 8",
+      "254 usable|network and broadcast excluded",
+      "traditional subnet assumption"
+    ],
+    "reference_answer": "A /24 leaves eight host bits, giving 256 total addresses. In a traditional IPv4 subnet, the network and broadcast addresses are reserved, leaving 254 usable host addresses.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Routing",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is routing?",
+    "expected_concepts": [
+      "forward packets between networks|next hop",
+      "routing table|destination prefix",
+      "static dynamic|route learning"
+    ],
+    "reference_answer": "Routing selects a path for packets between IP networks. Routers consult routing tables containing destination prefixes and next hops, populated through static configuration or dynamic routing protocols.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Routing",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Differentiate static and dynamic routing.",
+    "expected_concepts": [
+      "static manually configured|administrator",
+      "dynamic protocols|exchange routes",
+      "overhead and adaptation|tradeoffs",
+      "examples RIP OSPF BGP"
+    ],
+    "reference_answer": "Static routes are configured manually and have low protocol overhead but require manual updates. Dynamic routing protocols exchange reachability information and adapt to topology changes; examples include OSPF and BGP.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Routing",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How does longest-prefix matching work in IP routing?",
+    "expected_concepts": [
+      "most specific prefix|largest prefix length",
+      "matching destination|bit comparison",
+      "routing table choice|best route",
+      "default route fallback"
+    ],
+    "reference_answer": "A router compares the destination address with matching routing prefixes and selects the most specific matching prefix, meaning the greatest prefix length. If no more specific route matches, a default route may be used.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Transport layer",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "Compare TCP and UDP.",
+    "expected_concepts": [
+      "TCP connection oriented|reliable ordered",
+      "UDP connectionless|best effort",
+      "flow congestion control|TCP",
+      "lower overhead|UDP"
+    ],
+    "reference_answer": "TCP provides a reliable, ordered byte stream with retransmission, flow control and congestion control. UDP sends independent datagrams without built-in delivery or ordering guarantees and has lower protocol overhead.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Transport layer",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is the TCP three-way handshake?",
+    "expected_concepts": [
+      "SYN|client request",
+      "SYN ACK|server response",
+      "ACK|client confirms",
+      "sequence numbers|synchronize"
+    ],
+    "reference_answer": "The client sends SYN, the server replies with SYN-ACK, and the client sends ACK. This establishes connection state and synchronizes initial sequence numbers.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Transport layer",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Explain TCP flow control and congestion control.",
+    "expected_concepts": [
+      "receiver advertised window|flow control",
+      "congestion window|network congestion",
+      "sliding window|in-flight data",
+      "loss and RTT signals"
+    ],
+    "reference_answer": "Flow control uses the receiver-advertised window to avoid overwhelming the receiver. Congestion control adjusts the congestion window based on network conditions such as loss and delay, limiting the amount of unacknowledged data in flight.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Application protocols",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is DNS?",
+    "expected_concepts": [
+      "domain name system|name resolution",
+      "records A AAAA CNAME MX|resource records",
+      "hierarchical distributed|delegation",
+      "resolver caching"
+    ],
+    "reference_answer": "DNS is a distributed hierarchical naming system that maps domain names to records such as A, AAAA, CNAME and MX. Resolvers query DNS servers and cache responses according to TTL values.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Application protocols",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Differentiate HTTP and HTTPS.",
+    "expected_concepts": [
+      "HTTP application protocol|request response",
+      "HTTPS HTTP over TLS|encryption",
+      "authentication integrity|certificates",
+      "confidentiality"
+    ],
+    "reference_answer": "HTTP defines web request and response semantics. HTTPS protects HTTP traffic using TLS, providing encryption, integrity and server authentication through certificates.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Application protocols",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Describe what happens when a browser opens a website by domain name.",
+    "expected_concepts": [
+      "DNS resolution|domain to IP",
+      "TCP or QUIC connection|transport",
+      "TLS handshake|HTTPS",
+      "HTTP request response|resources"
+    ],
+    "reference_answer": "The browser resolves the domain through DNS, establishes a transport connection such as TCP or QUIC, negotiates TLS for HTTPS, sends an HTTP request, receives a response and fetches additional page resources.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network devices and media",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the role of a modem?",
+    "expected_concepts": [
+      "modulation demodulation|signal conversion",
+      "access network|ISP link",
+      "different from router|routing"
+    ],
+    "reference_answer": "A modem converts signals to communicate over an access medium such as cable or DSL. It connects a customer network to an ISP access network and is distinct from a router, which forwards packets between networks.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network devices and media",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is the difference between fiber optic and copper cabling?",
+    "expected_concepts": [
+      "fiber light|high bandwidth",
+      "copper electrical signals|Ethernet",
+      "distance and EMI|fiber immunity",
+      "cost and installation tradeoffs"
+    ],
+    "reference_answer": "Fiber carries data as light and supports high bandwidth over long distances with immunity to electromagnetic interference. Copper carries electrical signals and is often cheaper and easier to terminate for shorter Ethernet links.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network devices and media",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How do VLANs improve network design?",
+    "expected_concepts": [
+      "logical segmentation|broadcast domains",
+      "802.1Q tagging|trunk links",
+      "isolation and policy|security",
+      "inter-VLAN routing"
+    ],
+    "reference_answer": "VLANs logically divide a switched network into separate broadcast domains. IEEE 802.1Q tags identify VLANs on trunks. VLANs improve segmentation and policy enforcement, while communication between VLANs requires routing.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network performance",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "Define bandwidth, throughput and latency.",
+    "expected_concepts": [
+      "bandwidth capacity|maximum rate",
+      "throughput achieved rate|actual data",
+      "latency delay|round trip",
+      "jitter variation"
+    ],
+    "reference_answer": "Bandwidth is a link's theoretical or configured capacity, throughput is the achieved data rate, and latency is the time delay. Jitter is variation in packet delay.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network performance",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is packet loss and what can cause it?",
+    "expected_concepts": [
+      "packets not delivered|loss percentage",
+      "congestion|queue overflow",
+      "physical errors|wireless interference",
+      "routing or configuration"
+    ],
+    "reference_answer": "Packet loss occurs when packets fail to reach their destination. Causes include congestion and queue overflow, faulty links, wireless interference, device overload and routing or configuration problems.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network performance",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How would you diagnose slow network performance?",
+    "expected_concepts": [
+      "measure latency and loss|ping",
+      "throughput test|iperf",
+      "path analysis|traceroute",
+      "check DNS link utilization|logs"
+    ],
+    "reference_answer": "Measure latency and packet loss, test throughput, inspect the route with traceroute, verify DNS response time, and examine interface errors and utilization. Compare wired and wireless paths to isolate the bottleneck.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network security",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a firewall?",
+    "expected_concepts": [
+      "traffic filtering|rules",
+      "stateful stateless|connection tracking",
+      "inbound outbound|policy",
+      "network host protection"
+    ],
+    "reference_answer": "A firewall enforces traffic policies by allowing or denying packets or connections. It may be stateless or stateful and can operate at network, transport or application layers.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network security",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is the purpose of a VPN?",
+    "expected_concepts": [
+      "encrypted tunnel|public network",
+      "remote access site-to-site|types",
+      "authentication|confidentiality integrity",
+      "trust endpoint"
+    ],
+    "reference_answer": "A VPN creates an authenticated tunnel across an untrusted network. It can provide remote-user or site-to-site connectivity and commonly protects traffic with encryption and integrity checks.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network security",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Explain the difference between symmetric and asymmetric cryptography in network security.",
+    "expected_concepts": [
+      "symmetric same secret key|fast",
+      "asymmetric public private keys|key exchange signatures",
+      "TLS hybrid|session key",
+      "key management"
+    ],
+    "reference_answer": "Symmetric cryptography uses the same secret key for encryption and decryption and is efficient for bulk data. Asymmetric cryptography uses public and private keys for tasks such as authentication and key establishment. TLS combines these approaches.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network troubleshooting",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What does the ping command test?",
+    "expected_concepts": [
+      "ICMP echo|request reply",
+      "reachability|round trip time",
+      "not proof service works|firewall ICMP"
+    ],
+    "reference_answer": "ping commonly sends ICMP echo requests and measures replies and round-trip time. A successful ping indicates IP reachability, but does not prove that a particular application or TCP port is working.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network troubleshooting",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is traceroute used for?",
+    "expected_concepts": [
+      "path hops|routers",
+      "TTL or hop limit|expiry",
+      "ICMP or UDP probes|responses",
+      "locate path issue"
+    ],
+    "reference_answer": "Traceroute discovers intermediate hops by sending probes with increasing TTL or hop-limit values. Routers return time-exceeded messages, helping identify where delay or loss may occur.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Computer Networks",
+    "topic": "Network troubleshooting",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "A host can ping an IP address but cannot open a website by name. What would you investigate?",
+    "expected_concepts": [
+      "DNS resolution|nslookup dig",
+      "resolver configuration|hosts file",
+      "port 443 connectivity|curl nc",
+      "proxy browser TLS"
+    ],
+    "reference_answer": "Since IP connectivity works, investigate DNS resolution and resolver configuration first. Then test TCP port 443, proxy settings, browser configuration and TLS certificate errors to isolate name resolution from application connectivity.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "OS fundamentals",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is an operating system?",
+    "expected_concepts": [
+      "interface between user applications and hardware|abstraction",
+      "resource management|CPU memory I/O",
+      "services|files processes security"
+    ],
+    "reference_answer": "An operating system manages computer hardware and provides services and abstractions to applications. It allocates CPU, memory and I/O resources and manages files, processes and security.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "OS fundamentals",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What are the main functions of an operating system?",
+    "expected_concepts": [
+      "process management|scheduling",
+      "memory management|allocation virtual memory",
+      "file management|storage",
+      "device and security management"
+    ],
+    "reference_answer": "Core OS functions include process scheduling, memory allocation and virtual memory, file-system management, device and I/O management, protection and user interfaces.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "OS fundamentals",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Compare monolithic, layered and microkernel operating-system architectures.",
+    "expected_concepts": [
+      "monolithic kernel|services in kernel",
+      "layered|organized layers",
+      "microkernel|minimal kernel services",
+      "tradeoffs performance modularity"
+    ],
+    "reference_answer": "A monolithic kernel places many OS services in kernel space for efficient calls but creates a large trusted code base. A layered design organizes functions into levels. A microkernel keeps only essential mechanisms in kernel space and moves services to user space, improving isolation but potentially adding communication overhead.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Processes and threads",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a process?",
+    "expected_concepts": [
+      "program in execution|instance",
+      "address space|resources",
+      "PCB|process control block",
+      "states"
+    ],
+    "reference_answer": "A process is a program in execution with its own address space and resources. The OS tracks it using a process control block containing state, registers, scheduling and memory information.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Processes and threads",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Differentiate a process and a thread.",
+    "expected_concepts": [
+      "process separate address space|resource isolation",
+      "threads share process resources|code data heap",
+      "thread own stack registers|execution state",
+      "context switch overhead"
+    ],
+    "reference_answer": "Processes have separate address spaces and stronger isolation. Threads within a process share code, data and many resources but have their own stacks and CPU register state. Thread switching is often cheaper but shared data requires synchronization.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Processes and threads",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "What are user-level and kernel-level threads?",
+    "expected_concepts": [
+      "user threads managed library|no kernel awareness",
+      "kernel threads managed OS|scheduled",
+      "many-to-one one-to-one many-to-many|models",
+      "blocking and parallelism tradeoffs"
+    ],
+    "reference_answer": "User-level threads are managed by a runtime library, often with low overhead, but a blocking system call may block the whole process in some models. Kernel-level threads are scheduled by the OS and can run in parallel on multiple cores, with greater management overhead.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "CPU scheduling",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is CPU scheduling?",
+    "expected_concepts": [
+      "select ready process|CPU allocation",
+      "scheduler|ready queue",
+      "goals|utilization throughput response"
+    ],
+    "reference_answer": "CPU scheduling selects a process or thread from the ready queue to run on a CPU. Scheduling aims to balance utilization, throughput, turnaround time, waiting time and response time.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "CPU scheduling",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Compare FCFS, SJF and Round Robin scheduling.",
+    "expected_concepts": [
+      "FCFS arrival order|non-preemptive",
+      "SJF shortest burst|optimal average waiting under assumptions",
+      "Round Robin time quantum|preemptive",
+      "tradeoffs"
+    ],
+    "reference_answer": "FCFS runs jobs in arrival order. SJF selects the shortest estimated CPU burst and can minimize average waiting time under ideal assumptions. Round Robin gives each ready process a time quantum and is suitable for time-sharing systems.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "CPU scheduling",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "What is priority inversion and how can priority inheritance help?",
+    "expected_concepts": [
+      "low priority holds lock|resource",
+      "high priority blocked|medium priority interference",
+      "priority inheritance|temporarily boost owner",
+      "bounded blocking"
+    ],
+    "reference_answer": "Priority inversion occurs when a high-priority task waits for a lock held by a low-priority task while medium-priority tasks prevent the owner from running. Priority inheritance temporarily raises the lock owner's priority to reduce the delay.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Synchronization",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "Why is process synchronization needed?",
+    "expected_concepts": [
+      "shared data|concurrent access",
+      "race condition|non-deterministic result",
+      "critical section|mutual exclusion",
+      "coordination"
+    ],
+    "reference_answer": "Synchronization coordinates concurrent processes or threads accessing shared resources. Without it, race conditions can cause inconsistent results. Critical-section mechanisms provide mutual exclusion and ordering.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Synchronization",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is a semaphore?",
+    "expected_concepts": [
+      "integer synchronization primitive|counter",
+      "wait signal|P V operations",
+      "counting binary|types",
+      "blocking coordination"
+    ],
+    "reference_answer": "A semaphore is a synchronization primitive manipulated through atomic wait and signal operations. A binary semaphore has values conceptually 0 or 1, while a counting semaphore tracks multiple available instances of a resource.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Synchronization",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Compare mutexes, semaphores and monitors.",
+    "expected_concepts": [
+      "mutex ownership|mutual exclusion",
+      "semaphore counter|signaling resources",
+      "monitor encapsulates shared state|condition variables",
+      "correctness and deadlocks"
+    ],
+    "reference_answer": "A mutex is an ownership-based lock for mutual exclusion. A semaphore is a counter used for resource management or signaling. A monitor encapsulates shared state and operations with automatic mutual exclusion and condition variables for waiting and notification.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Deadlocks",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a deadlock?",
+    "expected_concepts": [
+      "processes blocked|waiting indefinitely",
+      "resource dependency|circular wait",
+      "no progress"
+    ],
+    "reference_answer": "A deadlock occurs when a set of processes cannot proceed because each is waiting for a resource or event held by another process in the set.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Deadlocks",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What are the four necessary conditions for deadlock?",
+    "expected_concepts": [
+      "mutual exclusion|non-shareable resource",
+      "hold and wait|holds while requesting",
+      "no preemption|cannot forcibly take",
+      "circular wait|cycle"
+    ],
+    "reference_answer": "The four Coffman conditions are mutual exclusion, hold and wait, no preemption and circular wait. A deadlock requires all four conditions to hold simultaneously.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Deadlocks",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Differentiate deadlock prevention, avoidance and detection.",
+    "expected_concepts": [
+      "prevention|break necessary condition",
+      "avoidance|safe state Banker's algorithm",
+      "detection|find cycles",
+      "recovery|terminate or preempt"
+    ],
+    "reference_answer": "Prevention structurally denies at least one necessary condition. Avoidance grants requests only if the resulting state remains safe, as in the Banker's algorithm. Detection allows deadlocks and finds them later, followed by recovery such as process termination or resource preemption.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Memory management",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the difference between logical and physical addresses?",
+    "expected_concepts": [
+      "logical virtual address|generated by CPU",
+      "physical address|RAM location",
+      "MMU translation|mapping",
+      "address space"
+    ],
+    "reference_answer": "A logical or virtual address is generated by the CPU within a process address space. The memory management unit translates it into a physical address used to access RAM.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Memory management",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Explain paging.",
+    "expected_concepts": [
+      "fixed size pages|virtual memory",
+      "frames|physical memory",
+      "page table|mapping",
+      "internal fragmentation|last page"
+    ],
+    "reference_answer": "Paging divides virtual memory into fixed-size pages and physical memory into frames. Page tables map virtual pages to physical frames. It avoids external fragmentation but may create internal fragmentation in the final page.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Memory management",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "What is a page fault and how does demand paging handle it?",
+    "expected_concepts": [
+      "page not resident|fault trap",
+      "OS validates access|page table",
+      "load from backing store|free frame",
+      "update mapping|restart instruction"
+    ],
+    "reference_answer": "A page fault occurs when a process references a virtual page that is not currently resident. The OS checks whether the access is valid, obtains a frame, loads the page from backing storage if necessary, updates the page table and restarts the instruction.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Virtual memory",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is virtual memory?",
+    "expected_concepts": [
+      "virtual address space|abstraction",
+      "disk backing|pages not resident",
+      "isolation|process address spaces",
+      "larger apparent memory"
+    ],
+    "reference_answer": "Virtual memory gives each process an address space independent of physical RAM. The OS and MMU map virtual pages to physical frames and can keep inactive pages on backing storage, providing isolation and flexible memory use.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Virtual memory",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is thrashing?",
+    "expected_concepts": [
+      "excessive paging|page faults",
+      "low useful CPU work|I/O waits",
+      "working set|memory pressure",
+      "reduce multiprogramming|add memory"
+    ],
+    "reference_answer": "Thrashing occurs when processes generate so many page faults that the system spends most of its time moving pages rather than executing useful work. Working-set control, reducing multiprogramming or adding memory can help.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Virtual memory",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Compare FIFO, LRU and Optimal page replacement.",
+    "expected_concepts": [
+      "FIFO oldest loaded|simple",
+      "LRU least recently used|locality",
+      "Optimal farthest future use|theoretical benchmark",
+      "Belady anomaly FIFO"
+    ],
+    "reference_answer": "FIFO evicts the page loaded earliest and can exhibit Belady's anomaly. LRU evicts the page not used for the longest time, using recent history as a predictor. Optimal evicts the page whose next use is farthest in the future and is mainly a theoretical benchmark.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "File systems",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is a file system?",
+    "expected_concepts": [
+      "organizes persistent data|files directories",
+      "metadata|names permissions timestamps",
+      "allocation|blocks",
+      "operations"
+    ],
+    "reference_answer": "A file system organizes persistent storage into files and directories. It manages metadata such as names, permissions and timestamps, maps file contents to storage blocks and provides operations such as create, read and delete.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "File systems",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is an inode in Unix-like file systems?",
+    "expected_concepts": [
+      "metadata structure|file attributes",
+      "ownership permissions timestamps|metadata",
+      "block pointers|data locations",
+      "filename stored directory entry"
+    ],
+    "reference_answer": "An inode stores file metadata such as ownership, permissions, timestamps and pointers to data blocks. The filename is stored in a directory entry that maps a name to an inode number.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "File systems",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "Compare journaling and copy-on-write file systems.",
+    "expected_concepts": [
+      "journaling log|record intended updates",
+      "recovery consistency|crash",
+      "copy on write|new blocks then metadata switch",
+      "performance and space tradeoffs"
+    ],
+    "reference_answer": "A journaling file system records intended metadata or data updates in a journal so it can recover consistently after a crash. A copy-on-write file system writes changed data to new blocks and then updates metadata pointers, supporting snapshots and checksums in some designs.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "I/O and devices",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is an interrupt?",
+    "expected_concepts": [
+      "hardware or software signal|event",
+      "CPU pauses current flow|handler",
+      "interrupt service routine|ISR",
+      "device notification"
+    ],
+    "reference_answer": "An interrupt signals the CPU that an event needs attention. The CPU saves execution state, runs an interrupt handler and then resumes interrupted work.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "I/O and devices",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "Differentiate polling and interrupt-driven I/O.",
+    "expected_concepts": [
+      "polling repeatedly checks|busy wait",
+      "interrupt notifies CPU|event driven",
+      "latency and overhead|tradeoffs",
+      "device support"
+    ],
+    "reference_answer": "Polling repeatedly checks a device status register, which is simple but can waste CPU time. Interrupt-driven I/O lets a device notify the CPU when service is needed, reducing unnecessary checks but adding interrupt-handling overhead.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "I/O and devices",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "What is DMA and why is it useful?",
+    "expected_concepts": [
+      "direct memory access|device transfer",
+      "CPU setup|DMA controller",
+      "memory and device|bulk transfer",
+      "completion interrupt"
+    ],
+    "reference_answer": "Direct Memory Access allows a device or DMA controller to transfer blocks between a device and memory with limited CPU involvement. The CPU configures the transfer and is typically notified when it completes, improving efficiency for bulk I/O.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Protection and security",
+    "difficulty": "basic",
+    "category": "technical",
+    "text": "What is the difference between authentication and authorization?",
+    "expected_concepts": [
+      "authentication identity|who are you",
+      "authorization permissions|what can you do",
+      "access control|policy",
+      "sequence"
+    ],
+    "reference_answer": "Authentication verifies a user's identity, while authorization determines what that authenticated identity is allowed to access or do. Systems usually authenticate first and then enforce authorization policies.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Protection and security",
+    "difficulty": "intermediate",
+    "category": "technical",
+    "text": "What is the principle of least privilege in an operating system?",
+    "expected_concepts": [
+      "minimum necessary permissions|limited access",
+      "reduce attack surface|damage",
+      "separate privileges|user kernel",
+      "temporary elevation"
+    ],
+    "reference_answer": "Least privilege gives each user or process only the permissions needed to perform its task. It reduces attack surface and limits damage from bugs or compromise; privileged operations should be narrowly scoped.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  },
+  {
+    "subject": "Operating Systems",
+    "topic": "Protection and security",
+    "difficulty": "advanced",
+    "category": "technical",
+    "text": "How do user mode and kernel mode protect an operating system?",
+    "expected_concepts": [
+      "privilege levels|CPU modes",
+      "restricted instructions|user mode",
+      "system calls|controlled entry",
+      "memory protection|isolation"
+    ],
+    "reference_answer": "User mode restricts applications from executing privileged instructions or accessing protected memory. Kernel mode permits the OS to manage hardware and resources. Applications request privileged services through controlled system-call transitions.",
+    "evaluation_criteria": "Assess technical accuracy, coverage of expected concepts, clarity, and a relevant example where appropriate."
+  }
+]

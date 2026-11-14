@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+interviewiq/.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+*.db
+*.sqlite
+*.sqlite3
+*.backup-*
+*.tar.gz
+*.zip
+.DS_Store

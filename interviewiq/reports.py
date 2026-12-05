@@ -2,10 +2,59 @@
 from __future__ import annotations
 
 import json
+import os
 from collections import Counter
+from pathlib import Path
 
 STRONG = 70  # skill % at or above this is a strength
 WEAK = 60    # skill % below this is a weak area
+
+# Cache for learning answers
+_learning_answers_cache = None
+
+def _load_learning_answers() -> dict:
+    """Load learning answers from JSON file. Returns dict mapping question text to learning answer.
+    
+    Supports two formats:
+    1. Question text as key, answer string as value
+    2. Numeric key with {question, answer} object
+    
+    Returns unified dict with question text as keys.
+    """
+    global _learning_answers_cache
+    if _learning_answers_cache is not None:
+        return _learning_answers_cache
+    
+    try:
+        # Get the path to learning_answers.json relative to this module
+        data_dir = Path(__file__).parent / "data"
+        learning_path = data_dir / "learning_answers.json"
+        
+        if learning_path.exists():
+            with open(learning_path, 'r', encoding='utf-8') as f:
+                raw_data = json.load(f)
+            
+            # Build unified lookup with question text as key
+            unified = {}
+            
+            for key, value in raw_data.items():
+                # Format 2: Numeric key with {question, answer} object
+                if isinstance(value, dict) and 'question' in value and 'answer' in value:
+                    question_text = value['question'].strip()
+                    unified[question_text] = value['answer']
+                # Format 1: Question text as key, answer string as value
+                elif isinstance(value, str):
+                    unified[key.strip()] = value
+            
+            _learning_answers_cache = unified
+        else:
+            _learning_answers_cache = {}
+    except Exception as e:
+        # Fail gracefully - don't crash if file is missing or malformed
+        print(f"Warning: Could not load learning_answers.json: {e}")
+        _learning_answers_cache = {}
+    
+    return _learning_answers_cache
 
 
 def _loads(value) -> list:
@@ -28,6 +77,9 @@ def build_report(db, interview) -> dict:
         (interview["id"],),
     ).fetchall()
 
+    # Load learning answers
+    learning_answers = _load_learning_answers()
+
     items = []
     by_skill: dict[str, list[float]] = {}
     missing_counter: Counter = Counter()
@@ -36,6 +88,11 @@ def build_report(db, interview) -> dict:
     
     for r in rows:
         answered = r["answered_at"] is not None
+        question_text = r["question"]
+        
+        # Match learning answer by exact question text (with whitespace normalization)
+        learning_answer = learning_answers.get(question_text.strip(), None)
+        
         item = {
             "position": r["position"], 
             "question": r["question"],
@@ -55,6 +112,7 @@ def build_report(db, interview) -> dict:
             "suggestion": r["suggestion"] or "",
             "evaluator": r["evaluator"], 
             "reference_answer": r["reference_answer"],
+            "learning_answer": learning_answer,  # Add learning answer for display
         }
         items.append(item)
         if answered:

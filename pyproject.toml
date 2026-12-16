@@ -1,5 +1,6 @@
 [project]
 name = "interviewiq"
+version = "1.0.0"
 dependencies = [
     "Flask>=3.0,<4",
     "groq",

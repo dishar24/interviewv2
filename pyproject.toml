@@ -1,2 +1,11 @@
+[project]
+name = "interviewiq"
+dependencies = [
+    "Flask>=3.0,<4",
+    "groq",
+    "python-dotenv>=1.0",
+    "reportlab>=4.0",
+]
+
 [tool.vercel]
 entrypoint = "run:app"

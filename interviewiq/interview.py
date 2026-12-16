@@ -1,7 +1,13 @@
 """Interview pages and JSON API: dashboard, start, next question, submit answer, report, history, progress."""
 import json
+from io import BytesIO
 from flask import (Blueprint, abort, current_app, flash, g, jsonify, redirect, render_template,
-                   request, url_for)
+                   request, url_for, send_file)
+from reportlab.lib.pagesizes import letter
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import inch
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.lib import colors
 
 from . import engine, reports, transcribe
 from .auth import login_required
@@ -233,6 +239,140 @@ def report(interview_id):
         return redirect(url_for("interview.room", interview_id=interview_id))
     return render_template("report.html", r=reports.build_report(get_db(), interview),
                            interview_types=INTERVIEW_TYPES)
+
+
+@bp.route("/interview/<int:interview_id>/download-pdf")
+@login_required
+def download_pdf(interview_id):
+    """Generate and download the interview report as a PDF."""
+    interview = _own_interview_or_404(interview_id)
+    if interview["status"] != "completed":
+        abort(400, description="Interview not completed yet.")
+    
+    r = reports.build_report(get_db(), interview)
+    
+    # Create PDF in memory
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=letter, topMargin=0.75*inch, bottomMargin=0.75*inch)
+    
+    # Container for PDF elements
+    elements = []
+    styles = getSampleStyleSheet()
+    
+    # Custom styles
+    title_style = ParagraphStyle('CustomTitle', parent=styles['Heading1'], fontSize=24, textColor=colors.HexColor('#28a745'), spaceAfter=12)
+    heading_style = ParagraphStyle('CustomHeading', parent=styles['Heading2'], fontSize=16, spaceAfter=10, spaceBefore=12)
+    subheading_style = ParagraphStyle('CustomSubHeading', parent=styles['Heading3'], fontSize=12, spaceAfter=6)
+    normal_style = styles['Normal']
+    
+    # Title
+    elements.append(Paragraph("Interview Report", title_style))
+    elements.append(Spacer(1, 0.2*inch))
+    
+    # Interview details
+    interview_type = INTERVIEW_TYPES.get(r['category'], r['category'])
+    details_data = [
+        ['Type:', interview_type],
+        ['Role:', r['role']],
+        ['Difficulty:', r['difficulty'].title()],
+        ['Date:', r['started_at'][:10]]
+    ]
+    details_table = Table(details_data, colWidths=[1.5*inch, 4*inch])
+    details_table.setStyle(TableStyle([
+        ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+        ('FONTNAME', (1, 0), (1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 0), (-1, -1), 11),
+        ('LEFTPADDING', (0, 0), (-1, -1), 0),
+        ('RIGHTPADDING', (0, 0), (-1, -1), 10),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 6),
+    ]))
+    elements.append(details_table)
+    elements.append(Spacer(1, 0.3*inch))
+    
+    # Overall score
+    elements.append(Paragraph(f"Overall Score: <b>{r['overall_score']:.1f}</b>", heading_style))
+    elements.append(Spacer(1, 0.2*inch))
+    
+    # Performance by Category
+    elements.append(Paragraph("Performance by Category", heading_style))
+    category_data = [
+        ['Category', 'Score'],
+        ['Relevance', f"{r['avg_relevance']:.1f}"],
+        ['Technical', f"{r['avg_technical']:.1f}"],
+        ['Completeness', f"{r['avg_completeness']:.1f}"],
+        ['Clarity', f"{r['avg_clarity']:.1f}"]
+    ]
+    category_table = Table(category_data, colWidths=[2.5*inch, 1.5*inch])
+    category_table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('ALIGN', (0, 0), (-1, -1), 'LEFT'),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 11),
+        ('BOTTOMPADDING', (0, 0), (-1, 0), 8),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 1), (-1, -1), 10),
+    ]))
+    elements.append(category_table)
+    elements.append(Spacer(1, 0.3*inch))
+    
+    # Question-by-Question Analysis
+    elements.append(Paragraph("Question-by-Question Analysis", heading_style))
+    
+    for idx, item in enumerate(r['item_list'], 1):
+        elements.append(Spacer(1, 0.15*inch))
+        elements.append(Paragraph(f"<b>Question {idx}:</b> {item['question_text']}", subheading_style))
+        elements.append(Paragraph(f"<b>Score:</b> {item['score'] * 10:.1f}", normal_style))
+        elements.append(Spacer(1, 0.1*inch))
+        
+        elements.append(Paragraph("<b>Your Answer:</b>", normal_style))
+        answer_text = item['transcript'] or "(No answer provided)"
+        elements.append(Paragraph(answer_text, normal_style))
+        elements.append(Spacer(1, 0.1*inch))
+        
+        if item['strengths']:
+            elements.append(Paragraph("<b>Strengths:</b>", normal_style))
+            for strength in item['strengths']:
+                elements.append(Paragraph(f"• {strength}", normal_style))
+            elements.append(Spacer(1, 0.05*inch))
+        
+        if item['improvements']:
+            elements.append(Paragraph("<b>Areas for Improvement:</b>", normal_style))
+            for improvement in item['improvements']:
+                elements.append(Paragraph(f"• {improvement}", normal_style))
+            elements.append(Spacer(1, 0.05*inch))
+        
+        elements.append(Paragraph(f"<b>Feedback:</b> {item['feedback']}", normal_style))
+        
+        if item['suggestion']:
+            elements.append(Paragraph(f"<b>Suggestion:</b> {item['suggestion']}", normal_style))
+        
+        elements.append(Spacer(1, 0.1*inch))
+    
+    # Questions & Answers Section
+    elements.append(Spacer(1, 0.3*inch))
+    elements.append(Paragraph("Questions & Answers", heading_style))
+    elements.append(Paragraph("Review the detailed answers to understand the concepts better.", normal_style))
+    elements.append(Spacer(1, 0.15*inch))
+    
+    for idx, item in enumerate(r['item_list'], 1):
+        elements.append(Spacer(1, 0.15*inch))
+        elements.append(Paragraph(f"<b>Question {idx}:</b> {item['question_text']}", subheading_style))
+        
+        if item.get('learning_answer'):
+            elements.append(Paragraph(f"<b>Answer:</b> {item['learning_answer']}", normal_style))
+        else:
+            elements.append(Paragraph("<i>Detailed answer not available for this question.</i>", normal_style))
+        
+        elements.append(Spacer(1, 0.1*inch))
+    
+    # Build PDF
+    doc.build(elements)
+    buffer.seek(0)
+    
+    filename = f"interview_report_{interview_id}_{r['started_at'][:10]}.pdf"
+    return send_file(buffer, as_attachment=True, download_name=filename, mimetype='application/pdf')
 
 
 @bp.route("/history")

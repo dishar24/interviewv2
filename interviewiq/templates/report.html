@@ -3,6 +3,32 @@
 {% block title %}Interview Report - InterviewIQ AI{% endblock %}
 
 {% block content %}
+<style>
+@media print {
+    .no-print, nav, footer, .btn {
+        display: none !important;
+    }
+    .card {
+        border: 1px solid #dee2e6 !important;
+        page-break-inside: avoid;
+        margin-bottom: 1rem;
+    }
+    .card-header {
+        background-color: #f8f9fa !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    body {
+        font-size: 12pt;
+    }
+    h1, h2, h3, h4, h5 {
+        page-break-after: avoid;
+    }
+    @page {
+        margin: 1cm;
+    }
+}
+</style>
 <div class="row justify-content-center">
     <div class="col-lg-10">
         <div class="card shadow-sm mb-4">
@@ -124,9 +150,11 @@
                 </div>
                 {% endfor %}
 
-                <div class="text-center mt-4">
+                <div class="text-center mt-4 no-print">
                     <a href="{{ url_for('interview.dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
                     <a href="{{ url_for('interview.history') }}" class="btn btn-outline-secondary">View History</a>
+                    <a href="{{ url_for('interview.download_pdf', interview_id=r.interview.id) }}" class="btn btn-success">Download PDF</a>
+                    <button onclick="window.print()" class="btn btn-info">Print Report</button>
                 </div>
             </div>
         </div>

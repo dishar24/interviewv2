@@ -39,6 +39,11 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     logging.basicConfig(level=logging.INFO)
     app = Flask(__name__, instance_relative_config=True)
+    
+    # On Vercel (read-only filesystem), use /tmp for the instance folder
+    if os.environ.get("VERCEL"):
+        app.instance_path = "/tmp/instance"
+    
     os.makedirs(app.instance_path, exist_ok=True)
 
     app.config.from_mapping(

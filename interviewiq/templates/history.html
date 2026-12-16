@@ -49,7 +49,7 @@
                                 </td>
                                 <td>
                                     {% if h.overall_score %}
-                                        <strong>{{ "%.1f"|format(h.overall_score) }}</strong>
+                                        <strong>{{ "%.1f"|format(h.overall_score / 10) }}/10</strong>
                                     {% else %}
                                         —
                                     {% endif %}

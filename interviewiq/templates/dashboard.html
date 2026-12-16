@@ -21,7 +21,7 @@
                 <div class="card text-center">
                     <div class="card-body">
                         <h5 class="card-title">Best Score</h5>
-                        <h2 class="text-success">{{ "%.1f"|format(stats.best) if stats.best else "—" }}</h2>
+                        <h2 class="text-success">{{ "%.1f"|format(stats.best / 10) if stats.best else "—" }}/10</h2>
                     </div>
                 </div>
             </div>
@@ -29,7 +29,7 @@
                 <div class="card text-center">
                     <div class="card-body">
                         <h5 class="card-title">Latest Score</h5>
-                        <h2 class="text-info">{{ "%.1f"|format(stats.latest) if stats.latest else "—" }}</h2>
+                        <h2 class="text-info">{{ "%.1f"|format(stats.latest / 10) if stats.latest else "—" }}/10</h2>
                     </div>
                 </div>
             </div>
@@ -135,7 +135,7 @@
                                         <span class="badge bg-warning">In Progress</span>
                                     {% endif %}
                                 </td>
-                                <td>{{ "%.1f"|format(h.overall_score) if h.overall_score else "—" }}</td>
+                                <td>{{ "%.1f"|format(h.overall_score / 10) if h.overall_score else "—" }}/10</td>
                                 <td>
                                     {% if h.status == 'completed' %}
                                         <a href="{{ url_for('interview.report', interview_id=h.id) }}" class="btn btn-sm btn-outline-primary">View Report</a>

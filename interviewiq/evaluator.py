@@ -363,6 +363,7 @@ def _is_non_answer(question: dict, transcript: str) -> bool:
         if word not in _STOP
         and word not in {
             "um", "uh", "like", "basically", "actually", "blah",
+            "something", "anything", "whatever", "stuff", "thing", "things", "idk", "hmm", "hmmm", "umm", "uhh",
         }
     ]
 
@@ -386,7 +387,7 @@ def _is_non_answer(question: dict, transcript: str) -> bool:
     # Detect answers that only repeat the wording of the question.
     question_stems = set(_stems(question.get("text", "")))
     answer_stems = set(meaningful)
-    if question_stems and len(answer_stems) >= 2:
+    if question_stems and len(answer_stems) >= 1:
         overlap = len(answer_stems & question_stems) / len(answer_stems)
         new_information = answer_stems - question_stems
         if overlap >= 0.8 and len(new_information) <= 1:

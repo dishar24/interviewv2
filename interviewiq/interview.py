@@ -290,7 +290,7 @@ def download_pdf(interview_id):
     elements.append(Spacer(1, 0.3*inch))
     
     # Overall score
-    elements.append(Paragraph(f"Overall Score: <b>{r['overall_score']:.1f}</b>", heading_style))
+    elements.append(Paragraph(f"Overall Score: <b>{r['overall_score'] / 10:.1f}/10</b>", heading_style))
     elements.append(Spacer(1, 0.2*inch))
     
     # Performance by Category
@@ -323,7 +323,7 @@ def download_pdf(interview_id):
     for idx, item in enumerate(r['item_list'], 1):
         elements.append(Spacer(1, 0.15*inch))
         elements.append(Paragraph(f"<b>Question {idx}:</b> {item['question_text']}", subheading_style))
-        elements.append(Paragraph(f"<b>Score:</b> {item['score'] * 10:.1f}", normal_style))
+        elements.append(Paragraph(f"<b>Score:</b> {item['score']:.1f}/10", normal_style))
         elements.append(Spacer(1, 0.1*inch))
         
         elements.append(Paragraph("<b>Your Answer:</b>", normal_style))

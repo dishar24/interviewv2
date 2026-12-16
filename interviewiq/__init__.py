@@ -5,7 +5,7 @@ import logging
 import os
 import secrets
 
-from flask import Flask, abort, jsonify, render_template, request, session
+from flask import Flask, abort, g, jsonify, render_template, request, session
 
 from . import db
 from .evaluator import make_evaluator
@@ -91,6 +91,10 @@ def create_app(test_config: dict | None = None) -> Flask:
         resp.headers.setdefault("Referrer-Policy", "same-origin")
         # microphone is needed for speech recognition; everything else is off
         resp.headers.setdefault("Permissions-Policy", "microphone=(self), camera=(), geolocation=()")
+        if g.get("user") is not None:
+            resp.headers.setdefault("Cache-Control", "no-store, no-cache, must-revalidate, private, max-age=0")
+            resp.headers.setdefault("Pragma", "no-cache")
+            resp.headers.setdefault("Expires", "0")
         return resp
 
     def wants_json() -> bool:
